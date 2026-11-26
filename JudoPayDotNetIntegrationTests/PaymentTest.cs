@@ -257,7 +257,7 @@ namespace JudoPayDotNetIntegrationTests
                     yield return new TestCaseData(new CardPaymentModel
                     {
                         Amount = 1.20m,
-                        CardNumber = null,
+                        CardNumber = "",
                         CV2 = "452",
                         ExpiryDate = DefaultCardExpiry,
                         JudoId = "100200302",
