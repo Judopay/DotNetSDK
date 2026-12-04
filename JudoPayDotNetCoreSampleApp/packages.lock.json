@@ -1,7 +1,7 @@
 {
   "version": 1,
   "dependencies": {
-    "net8.0": {
+    "net9.0": {
       "FluentValidation": {
         "type": "Transitive",
         "resolved": "11.12.0",
