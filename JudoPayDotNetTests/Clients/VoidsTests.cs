@@ -82,9 +82,9 @@ namespace JudoPayDotNetTests.Clients
 
             var paymentReceiptResult = judo.Voids.Create(voids).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -110,9 +110,9 @@ namespace JudoPayDotNetTests.Clients
 
             IResult<ITransactionResult> refundReceipt = judo.Voids.Create(voids).Result;
 
-            Assert.NotNull(refundReceipt);
-            Assert.IsFalse(refundReceipt.HasError);
-            Assert.NotNull(refundReceipt.Response);
+            Assert.That(refundReceipt, Is.Not.Null);
+            Assert.That(refundReceipt.HasError, Is.False);
+            Assert.That(refundReceipt.Response, Is.Not.Null);
             Assert.That(refundReceipt.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -133,11 +133,11 @@ namespace JudoPayDotNetTests.Clients
 
             var paymentReceiptResult = judo.Voids.Create(voids).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsTrue(paymentReceiptResult.HasError);
-            Assert.IsNull(paymentReceiptResult.Response);
-            Assert.IsNotNull(paymentReceiptResult.Error);
-            Assert.AreEqual((int)error, paymentReceiptResult.Error.Code);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.True);
+            Assert.That(paymentReceiptResult.Response, Is.Null);
+            Assert.That(paymentReceiptResult.Error, Is.Not.Null);
+            Assert.That((int)error, Is.EqualTo(paymentReceiptResult.Error.Code));
         }
     }
 }

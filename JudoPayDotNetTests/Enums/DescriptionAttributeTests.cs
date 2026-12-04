@@ -14,7 +14,7 @@ namespace JudoPayDotNetTests.Enums
 
             var description = EnumUtils.GetEnumDescription(type);
 
-            Assert.AreEqual("AMEX", description);
+            Assert.That(description, Is.EqualTo("AMEX"));
         }
 
         [Test]
@@ -24,7 +24,7 @@ namespace JudoPayDotNetTests.Enums
 
             var type = EnumUtils.GetValueFromDescription<CardType>(description);
 
-            Assert.AreEqual(CardType.AMEX, type);
+            Assert.That(type, Is.EqualTo(CardType.AMEX));
         }
     }
 }

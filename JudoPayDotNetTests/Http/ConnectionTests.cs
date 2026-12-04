@@ -32,11 +32,11 @@ namespace JudoPayDotNetTests.Http
             catch (AggregateException e)
             {
                 var aggregatedException = e.Flatten();
-                Assert.AreEqual(1, aggregatedException.InnerExceptions.Count);
+                Assert.That(aggregatedException.InnerExceptions.Count, Is.EqualTo(1));
                 var httpError = aggregatedException.InnerExceptions.FirstOrDefault();
-                Assert.IsInstanceOf<HttpError>(httpError);
+                Assert.That(httpError, Is.InstanceOf<HttpError>());
                 // ReSharper disable once PossibleNullReferenceException
-                Assert.AreEqual("Status Code : BadRequest, with content: errorMessage", httpError.Message);
+                Assert.That(httpError.Message, Is.EqualTo("Status Code : BadRequest, with content: errorMessage"));
                 generatedException = true;
             }
 
@@ -63,11 +63,11 @@ namespace JudoPayDotNetTests.Http
             catch (AggregateException e)
             {
                 var aggregatedException = e.Flatten();
-                Assert.AreEqual(1, aggregatedException.InnerExceptions.Count);
+                Assert.That(aggregatedException.InnerExceptions.Count, Is.EqualTo(1));
                 var badResponseError = aggregatedException.InnerExceptions.FirstOrDefault();
-                Assert.IsInstanceOf<BadResponseError>(badResponseError);
-                Assert.IsNotNull(badResponseError);
-                Assert.AreEqual("Response format isn't valid it should have been application/json but was application/text", badResponseError.Message);
+                Assert.That(badResponseError, Is.InstanceOf<BadResponseError>());
+                Assert.That(badResponseError, Is.Not.Null);
+                Assert.That(badResponseError.Message, Is.EqualTo("Response format isn't valid it should have been application/json but was application/text"));
                 generatedException = true;
             }
 
@@ -93,11 +93,11 @@ namespace JudoPayDotNetTests.Http
             catch (AggregateException e)
             {
                 var aggregatedException = e.Flatten();
-                Assert.AreEqual(1, aggregatedException.InnerExceptions.Count);
+                Assert.That(aggregatedException.InnerExceptions.Count, Is.EqualTo(1));
                 var connectionError = aggregatedException.InnerExceptions.FirstOrDefault();
-                Assert.IsInstanceOf<ConnectionError>(connectionError);
-                Assert.IsNotNull(connectionError);
-                Assert.AreEqual("Unreachable host", connectionError.Message);
+                Assert.That(connectionError, Is.InstanceOf<ConnectionError>());
+                Assert.That(connectionError, Is.Not.Null);
+                Assert.That(connectionError.Message, Is.EqualTo("Unreachable host"));
                 generatedException = true;
             }
 

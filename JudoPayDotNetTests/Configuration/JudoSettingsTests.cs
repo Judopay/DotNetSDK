@@ -15,7 +15,7 @@ namespace JudoPayDotNetTests.Configuration
         {
             var result = JudoPaymentsFactory.GetEnvironmentUrl(judoEnvironment);
 
-            Assert.AreEqual(expectedUrl, result);
+            Assert.That(result, Is.EqualTo(expectedUrl));
         }
     }
 }

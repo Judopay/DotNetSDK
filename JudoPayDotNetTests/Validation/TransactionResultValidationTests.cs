@@ -17,13 +17,13 @@ namespace JudoPayDotNetTests.Validation
 
             var result = validator.Validate(receipt);
 
-            Assert.IsNotNull(result);
+            Assert.That(result, Is.Not.Null);
 
-            Assert.IsFalse(result.IsValid);
+            Assert.That(result.IsValid, Is.False);
 
             var firstError = result.Errors.First();
 
-            Assert.IsTrue(firstError.PropertyName == "ReceiptId");
+            Assert.That(firstError.PropertyName, Is.EqualTo("ReceiptId"));
         }
 
         [Test]
@@ -35,13 +35,13 @@ namespace JudoPayDotNetTests.Validation
 
             var result = validator.Validate(transactionResult);
 
-            Assert.IsNotNull(result);
+            Assert.That(result, Is.Not.Null);
 
-            Assert.IsFalse(result.IsValid);
+            Assert.That(result.IsValid, Is.False);
 
             var firstError = result.Errors.First();
 
-            Assert.IsTrue(firstError.PropertyName == "ReceiptId");
+            Assert.That(firstError.PropertyName, Is.EqualTo("ReceiptId"));
         }
     }
 }

@@ -15,9 +15,9 @@ namespace JudoPayDotNetIntegrationTests
             var paymentWithCard = GetCardPaymentModel();
             var response = JudoPayApiBase.Payments.Create(paymentWithCard).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var refund = new RefundModel
             {
@@ -28,16 +28,16 @@ namespace JudoPayDotNetIntegrationTests
 
             response = JudoPayApiBase.Refunds.Create(refund).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Refund", receipt.Type);
-            Assert.AreEqual(paymentWithCard.Amount, receipt.Amount);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Refund"));
+            Assert.That(receipt.Amount, Is.EqualTo(paymentWithCard.Amount));
         }
 
         [Test]
@@ -46,9 +46,9 @@ namespace JudoPayDotNetIntegrationTests
             var paymentWithCard = GetCardPaymentModel();
             var response = JudoPayApiBase.Payments.Create(paymentWithCard).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var refund = new RefundModel
             {
@@ -57,16 +57,16 @@ namespace JudoPayDotNetIntegrationTests
 
             response = JudoPayApiBase.Refunds.Create(refund).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Refund", receipt.Type);
-            Assert.AreEqual(paymentWithCard.Amount, receipt.Amount);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Refund"));
+            Assert.That(receipt.Amount, Is.EqualTo(paymentWithCard.Amount));
         }
 
         [Test]
@@ -76,9 +76,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var preAuthResponse = JudoPayApiBase.PreAuths.Create(paymentWithCard).Result;
 
-            Assert.IsNotNull(preAuthResponse);
-            Assert.IsFalse(preAuthResponse.HasError);
-            Assert.AreEqual("Success", preAuthResponse.Response.Result);
+            Assert.That(preAuthResponse, Is.Not.Null);
+            Assert.That(preAuthResponse.HasError, Is.False);
+            Assert.That(preAuthResponse.Response.Result, Is.EqualTo("Success"));
 
             var collection = new CollectionModel
             {
@@ -89,15 +89,15 @@ namespace JudoPayDotNetIntegrationTests
 
             var collection1Response = JudoPayApiBase.Collections.Create(collection).Result;
 
-            Assert.IsNotNull(collection1Response);
-            Assert.IsFalse(collection1Response.HasError);
+            Assert.That(collection1Response, Is.Not.Null);
+            Assert.That(collection1Response.HasError, Is.False);
 
             var receipt = collection1Response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Collection", receipt.Type);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Collection"));
 
             collection = new CollectionModel
             {
@@ -108,15 +108,15 @@ namespace JudoPayDotNetIntegrationTests
 
             var collection2Response = JudoPayApiBase.Collections.Create(collection).Result;
 
-            Assert.IsNotNull(collection2Response);
-            Assert.IsFalse(collection2Response.HasError);
+            Assert.That(collection2Response, Is.Not.Null);
+            Assert.That(collection2Response.HasError, Is.False);
 
             receipt = collection2Response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Collection", receipt.Type);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Collection"));
 
             var refund = new RefundModel
             {
@@ -127,15 +127,15 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = JudoPayApiBase.Refunds.Create(refund).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Refund", receipt.Type);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Refund"));
 
             refund = new RefundModel
             {
@@ -146,15 +146,15 @@ namespace JudoPayDotNetIntegrationTests
 
             response = JudoPayApiBase.Refunds.Create(refund).Result;
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
-            Assert.AreEqual("Success", receipt.Result);
-            Assert.AreEqual("Refund", receipt.Type);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
+            Assert.That(receipt.Type, Is.EqualTo("Refund"));
         }
 
         [Test, TestCaseSource(typeof(RefundsTestSource), nameof(RefundsTestSource.ValidateFailureTestCases))]
@@ -162,16 +162,16 @@ namespace JudoPayDotNetIntegrationTests
         {
             var collectionReceiptResult = JudoPayApiBase.Refunds.Create(refundModel).Result;
 
-            Assert.NotNull(collectionReceiptResult);
-            Assert.IsTrue(collectionReceiptResult.HasError);
-            Assert.IsNull(collectionReceiptResult.Response);
-            Assert.IsNotNull(collectionReceiptResult.Error);
-            Assert.AreEqual((int)JudoApiError.General_Model_Error, collectionReceiptResult.Error.Code);
+            Assert.That(collectionReceiptResult, Is.Not.Null);
+            Assert.That(collectionReceiptResult.HasError, Is.True);
+            Assert.That(collectionReceiptResult.Response, Is.Null);
+            Assert.That(collectionReceiptResult.Error, Is.Not.Null);
+            Assert.That(collectionReceiptResult.Error.Code, Is.EqualTo((int)JudoApiError.General_Model_Error));
 
             var fieldErrors = collectionReceiptResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count, Is.GreaterThanOrEqualTo(1));
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         internal class RefundsTestSource

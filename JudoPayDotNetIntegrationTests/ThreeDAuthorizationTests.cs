@@ -14,7 +14,7 @@ namespace JudoPayDotNetIntegrationTests
             var paymentModel = PrepareThreeDSecureTwoCardPayment();
 
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(paymentModel).Result;
-            Assert.IsNotNull(paymentResponse);
+            Assert.That(paymentResponse, Is.Not.Null);
 
             if (paymentResponse.HasError)
             {
@@ -64,12 +64,12 @@ namespace JudoPayDotNetIntegrationTests
         {
             var paymentRequest = PrepareThreeDSecureTwoCardPayment();
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(paymentRequest).Result;
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
 
             var paymentReceipt = paymentResponse.Response as PaymentRequiresThreeDSecureTwoModel;
-            Assert.IsNotNull(paymentReceipt);
-            Assert.AreEqual("Additional device data is needed for 3D Secure 2", paymentReceipt.Result);
+            Assert.That(paymentReceipt, Is.Not.Null);
+            Assert.That(paymentReceipt.Result, Is.EqualTo("Additional device data is needed for 3D Secure 2"));
 
             // Prepare the resume request once device details gathering happened 
             var resumeRequest = new ResumeThreeDSecureTwoModel
@@ -80,20 +80,20 @@ namespace JudoPayDotNetIntegrationTests
             var resumeResponse = JudoPayApiThreeDSecure2.ThreeDs.Resume3DSecureTwo(
                 paymentReceipt.ReceiptId, resumeRequest).Result;
 
-            Assert.IsNotNull(resumeResponse);
-            Assert.IsFalse(resumeResponse.HasError);
+            Assert.That(resumeResponse, Is.Not.Null);
+            Assert.That(resumeResponse.HasError, Is.False);
 
             var resumeReceipt = resumeResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(resumeReceipt);
-            Assert.AreEqual("Challenge completion is needed for 3D Secure 2", resumeReceipt.Result);
-            Assert.AreEqual("Issuer ACS has responded with a Challenge URL", resumeReceipt.Message);
-            Assert.IsNotNull(resumeReceipt.ChallengeUrl);
-            Assert.IsNotNull(resumeReceipt.Md);
-            Assert.IsNotNull(resumeReceipt.Version);
-            Assert.IsNotNull(resumeReceipt.CReq);
+            Assert.That(resumeReceipt, Is.Not.Null);
+            Assert.That(resumeReceipt.Result, Is.EqualTo("Challenge completion is needed for 3D Secure 2"));
+            Assert.That(resumeReceipt.Message, Is.EqualTo("Issuer ACS has responded with a Challenge URL"));
+            Assert.That(resumeReceipt.ChallengeUrl, Is.Not.Null);
+            Assert.That(resumeReceipt.Md, Is.Not.Null);
+            Assert.That(resumeReceipt.Version, Is.Not.Null);
+            Assert.That(resumeReceipt.CReq, Is.Not.Null);
 
-            Assert.IsNull(resumeReceipt.MethodUrl);
+            Assert.That(resumeReceipt.MethodUrl, Is.Null);
         }
 
         [Test]
@@ -106,20 +106,20 @@ namespace JudoPayDotNetIntegrationTests
 
             // When the payment is created
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(paymentRequest).Result;
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
 
             // Then the challenge fields are present in the response
             var paymentReceipt = paymentResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(paymentReceipt);
-            Assert.AreEqual("Challenge completion is needed for 3D Secure 2", paymentReceipt.Result);
-            Assert.AreEqual("Issuer ACS has responded with a Challenge URL", paymentReceipt.Message);
-            Assert.IsNotNull(paymentReceipt.ChallengeUrl);
-            Assert.IsNotNull(paymentReceipt.Version);
-            Assert.IsNotNull(paymentReceipt.CReq);
+            Assert.That(paymentReceipt, Is.Not.Null);
+            Assert.That(paymentReceipt.Result, Is.EqualTo("Challenge completion is needed for 3D Secure 2"));
+            Assert.That(paymentReceipt.Message, Is.EqualTo("Issuer ACS has responded with a Challenge URL"));
+            Assert.That(paymentReceipt.ChallengeUrl, Is.Not.Null);
+            Assert.That(paymentReceipt.Version, Is.Not.Null);
+            Assert.That(paymentReceipt.CReq, Is.Not.Null);
 
-            Assert.IsNull(paymentReceipt.MethodUrl);
+            Assert.That(paymentReceipt.MethodUrl, Is.Null);
         }
 
         [Test]
@@ -134,14 +134,14 @@ namespace JudoPayDotNetIntegrationTests
 
             // When the payment is created 
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(paymentRequest).Result;
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
 
             // Then no device details or challenge is requested and a payment receipt is returned
             var paymentReceipt = paymentResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(paymentReceipt);
-            Assert.AreEqual("Success", paymentReceipt.Result);
-            Assert.IsNotNull(paymentReceipt.AuthCode);
+            Assert.That(paymentReceipt, Is.Not.Null);
+            Assert.That(paymentReceipt.Result, Is.EqualTo("Success"));
+            Assert.That(paymentReceipt.AuthCode, Is.Not.Null);
         }
 
         [Explicit("Requires manual interaction to complete challenge")]
@@ -150,13 +150,13 @@ namespace JudoPayDotNetIntegrationTests
             var paymentRequest = PrepareThreeDSecureTwoCardPayment();
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(paymentRequest).Result;
 
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
 
             var paymentReceipt = paymentResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(paymentReceipt);
-            Assert.AreEqual("Additional device data is needed for 3D Secure 2", paymentReceipt.Result);
+            Assert.That(paymentReceipt, Is.Not.Null);
+            Assert.That(paymentReceipt.Result, Is.EqualTo("Additional device data is needed for 3D Secure 2"));
 
             // Prepare the resume request once device details gathering happened 
             var resumeRequest = new ResumeThreeDSecureTwoModel
@@ -167,13 +167,13 @@ namespace JudoPayDotNetIntegrationTests
             var resumeResponse = JudoPayApiThreeDSecure2.ThreeDs.Resume3DSecureTwo(
                 paymentReceipt.ReceiptId, resumeRequest).Result;
 
-            Assert.IsNotNull(resumeResponse);
-            Assert.IsFalse(resumeResponse.HasError);
+            Assert.That(resumeResponse, Is.Not.Null);
+            Assert.That(resumeResponse.HasError, Is.False);
 
             var resumeReceipt = resumeResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(resumeReceipt);
-            Assert.AreEqual("Challenge completion is needed for 3D Secure 2", resumeReceipt.Result);
+            Assert.That(resumeReceipt, Is.Not.Null);
+            Assert.That(resumeReceipt.Result, Is.EqualTo("Challenge completion is needed for 3D Secure 2"));
 
             // Perform the challenge on the web browser using the information from the Resume
 
@@ -182,13 +182,13 @@ namespace JudoPayDotNetIntegrationTests
             var completeResponse = JudoPayApiThreeDSecure2.ThreeDs.Complete3DSecureTwo(
                 paymentReceipt.ReceiptId, completeRequest).Result;
 
-            Assert.IsNotNull(completeResponse);
-            Assert.IsFalse(completeResponse.HasError);
+            Assert.That(completeResponse, Is.Not.Null);
+            Assert.That(completeResponse.HasError, Is.Not.Null);
 
             var completeReceipt = resumeResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(completeReceipt);
-            Assert.IsNotNull(completeReceipt.JudoId);
-            Assert.AreEqual("Success", completeReceipt.Result);
+            Assert.That(completeReceipt, Is.Not.Null);
+            Assert.That(completeReceipt.JudoId, Is.Not.Null);
+            Assert.That(completeReceipt.Result, Is.EqualTo("Success"));
         }
 
         [Explicit("Requires manual interaction to complete challenge")]
@@ -198,13 +198,13 @@ namespace JudoPayDotNetIntegrationTests
             var paymentResponse = JudoPayApiThreeDSecure2.Payments.Create(
                 PrepareThreeDSecureTwoCardPayment()).Result;
 
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
 
             var paymentReceipt = paymentResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(paymentReceipt);
-            Assert.AreEqual("Additional device data is needed for 3D Secure 2", paymentReceipt.Result);
+            Assert.That(paymentReceipt, Is.Not.Null);
+            Assert.That(paymentReceipt.Result, Is.EqualTo("Additional device data is needed for 3D Secure 2"));
 
             // Prepare account details so they can be sent for follow-up requests 
             var accountDetails = new PrimaryAccountDetailsModel()
@@ -226,13 +226,13 @@ namespace JudoPayDotNetIntegrationTests
             var resumeResponse = JudoPayApiThreeDSecure2.ThreeDs.Resume3DSecureTwo(
                 paymentReceipt.ReceiptId, resumeRequest).Result;
 
-            Assert.IsNotNull(resumeResponse);
-            Assert.IsFalse(resumeResponse.HasError);
+            Assert.That(resumeResponse, Is.Not.Null);
+            Assert.That(resumeResponse.HasError, Is.False);
 
             var resumeReceipt = resumeResponse.Response as PaymentRequiresThreeDSecureTwoModel;
 
-            Assert.IsNotNull(resumeReceipt);
-            Assert.AreEqual("Challenge completion is needed for 3D Secure 2", resumeReceipt.Result);
+            Assert.That(resumeReceipt, Is.Not.Null);
+            Assert.That(resumeReceipt.Result, Is.EqualTo("Challenge completion is needed for 3D Secure 2"));
 
             // Perform the challenge on the web browser using the information from the Resume
 
@@ -246,13 +246,13 @@ namespace JudoPayDotNetIntegrationTests
             var completeResponse = JudoPayApiThreeDSecure2.ThreeDs.Complete3DSecureTwo(
                 paymentReceipt.ReceiptId, completeRequest).Result;
 
-            Assert.IsNotNull(completeResponse);
-            Assert.IsFalse(completeResponse.HasError);
+            Assert.That(completeResponse, Is.Not.Null);
+            Assert.That(completeResponse.HasError, Is.False);
 
             var completeReceipt = resumeResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(completeReceipt);
-            Assert.IsNotNull(completeReceipt.JudoId);
-            Assert.AreEqual("Success", completeReceipt.Result);
+            Assert.That(completeReceipt, Is.Not.Null);
+            Assert.That(completeReceipt.JudoId, Is.Not.Null);
+            Assert.That(completeReceipt.Result, Is.EqualTo("Success"));
         }
 
         [Test]
@@ -279,18 +279,18 @@ namespace JudoPayDotNetIntegrationTests
             var checkCardResponse = JudoPayApiThreeDSecure2.CheckCards.Create(
                 checkCardPayment).Result;
 
-            Assert.IsNotNull(checkCardResponse);
-            Assert.IsFalse(checkCardResponse.HasError);
+            Assert.That(checkCardResponse, Is.Not.Null);
+            Assert.That(checkCardResponse.HasError, Is.False);
 
             // Then a response indicating a 3DS2 device details check is required is received
             var deviceDetailsResponse = checkCardResponse.Response as PaymentRequiresThreeDSecureTwoModel;
-            Assert.IsNotNull(deviceDetailsResponse);
-            Assert.IsNotNull(deviceDetailsResponse.ReceiptId);
-            Assert.IsNotNull(deviceDetailsResponse.MethodUrl);
-            Assert.IsNotNull(deviceDetailsResponse.Md);
-            Assert.IsNotNull(deviceDetailsResponse.Version);
-            Assert.AreEqual("Additional device data is needed for 3D Secure 2", deviceDetailsResponse.Result);
-            Assert.AreEqual("Issuer ACS has requested additional device data gathering", deviceDetailsResponse.Message);
+            Assert.That(deviceDetailsResponse, Is.Not.Null);
+            Assert.That(deviceDetailsResponse.ReceiptId, Is.Not.Null);
+            Assert.That(deviceDetailsResponse.MethodUrl, Is.Not.Null);
+            Assert.That(deviceDetailsResponse.Md, Is.Not.Null);
+            Assert.That(deviceDetailsResponse.Version, Is.Not.Null);
+            Assert.That(deviceDetailsResponse.Result, Is.EqualTo("Additional device data is needed for 3D Secure 2"));
+            Assert.That(deviceDetailsResponse.Message, Is.EqualTo("Issuer ACS has requested additional device data gathering"));
         }
     }
 }

@@ -96,9 +96,9 @@ namespace JudoPayDotNetTests.Clients.WebPayments
 
             var paymentReceiptResult = judo.WebPayments.Transactions.GetByReceipt(RECEIPT_ID).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.Status, Is.EqualTo(WebPaymentStatus.Open));
             Assert.That(paymentReceiptResult.Response.Receipt.ReceiptId, Is.EqualTo("134567"));
         }
@@ -171,9 +171,9 @@ namespace JudoPayDotNetTests.Clients.WebPayments
 
             var paymentReceiptResult = judo.WebPayments.Transactions.Get(REFERENCE).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.Reference, Is.EqualTo(REFERENCE));
             Assert.That(paymentReceiptResult.Response.Status, Is.EqualTo(WebPaymentStatus.Open));
             Assert.That(paymentReceiptResult.Response.Receipt.ReceiptId, Is.EqualTo("134567"));

@@ -14,7 +14,7 @@ namespace JudoPayDotNetTests.Enums
 
             var explanation = EnumUtils.GetEnumExplanation(type);
 
-            Assert.AreEqual("The payment has been declined by the card's issuing bank.", explanation);
+            Assert.That(explanation, Is.EqualTo("The payment has been declined by the card's issuing bank."));
         }
     }
 }
