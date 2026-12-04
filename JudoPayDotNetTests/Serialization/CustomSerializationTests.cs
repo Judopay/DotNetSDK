@@ -38,19 +38,19 @@ namespace JudoPayDotNetTests.Serialization
 
             var errorModel = JsonConvert.DeserializeObject<ModelError>(serializedMessage, settings);
 
-            Assert.IsNotNull(errorModel);
-            Assert.AreEqual(errorMessage, errorModel.Message);
-            Assert.AreEqual(errorCode, errorModel.Code);
-            Assert.AreEqual(errorCategory.ToString(), errorModel.Category);
-            Assert.AreEqual(TestRequestId, errorModel.RequestId);
+            Assert.That(errorModel, Is.Not.Null);
+            Assert.That(errorModel.Message, Is.EqualTo(errorMessage));
+            Assert.That(errorModel.Code, Is.EqualTo(errorCode));
+            Assert.That(errorModel.Category, Is.EqualTo(errorCategory.ToString()));
+            Assert.That(errorModel.RequestId, Is.EqualTo(TestRequestId));
             var fieldErrors = errorModel.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.AreEqual(1, fieldErrors.Count);
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count, Is.EqualTo(1));
             var fieldError = errorModel.ModelErrors[0];
-            Assert.IsNotNull(fieldError);
-            Assert.AreEqual(fieldErrorCode, fieldError.Code);
-            Assert.AreEqual(fieldErrorFieldName, fieldError.FieldName);
-            Assert.AreEqual(fieldErrorMessage, fieldError.Message);
+            Assert.That(fieldError, Is.Not.Null);
+            Assert.That(fieldError.Code, Is.EqualTo(fieldErrorCode));
+            Assert.That(fieldError.FieldName, Is.EqualTo(fieldErrorFieldName));
+            Assert.That(fieldError.Message, Is.EqualTo(fieldErrorMessage));
         }
 
         [Test]
@@ -72,11 +72,11 @@ namespace JudoPayDotNetTests.Serialization
 
             var errorModel = JsonConvert.DeserializeObject<ModelError>(serializedMessage, settings);
 
-            Assert.IsNotNull(errorModel);
-            Assert.AreEqual(errorMessage, errorModel.Message);
-            Assert.AreEqual(errorCode, errorModel.Code);
-            Assert.AreEqual(errorCategory.ToString(), errorModel.Category);
-            Assert.AreEqual(TestRequestId, errorModel.RequestId);
+            Assert.That(errorModel, Is.Not.Null);
+            Assert.That(errorModel.Message, Is.EqualTo(errorMessage));
+            Assert.That(errorModel.Code, Is.EqualTo(errorCode));
+            Assert.That(errorModel.Category, Is.EqualTo(errorCategory.ToString()));
+            Assert.That(errorModel.RequestId, Is.EqualTo(TestRequestId));
         }
 
         [Test]
@@ -92,9 +92,9 @@ namespace JudoPayDotNetTests.Serialization
 
             var errorModel = JsonConvert.DeserializeObject<ModelError>(serializedMessage, settings);
 
-            Assert.IsNotNull(errorModel);
-            Assert.AreEqual("Unknown Return type", errorModel.Message);
-            Assert.AreEqual(0, errorModel.Code);
+            Assert.That(errorModel, Is.Not.Null);
+            Assert.That(errorModel.Message, Is.EqualTo("Unknown Return type"));
+            Assert.That(errorModel.Code, Is.EqualTo(0));
         }
     }
 }

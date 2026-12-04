@@ -14,16 +14,16 @@ namespace JudoPayDotNetIntegrationTests
         {
             var voidReceiptResult = JudoPayApiBase.Voids.Create(voidModel).Result;
 
-            Assert.NotNull(voidReceiptResult);
-            Assert.IsTrue(voidReceiptResult.HasError);
-            Assert.IsNull(voidReceiptResult.Response);
-            Assert.IsNotNull(voidReceiptResult.Error);
-            Assert.AreEqual((int)JudoApiError.General_Model_Error, voidReceiptResult.Error.Code);
+            Assert.That(voidReceiptResult, Is.Not.Null);
+            Assert.That(voidReceiptResult.HasError, Is.True);
+            Assert.That(voidReceiptResult.Response, Is.Null);
+            Assert.That(voidReceiptResult.Error, Is.Not.Null);
+            Assert.That((int)JudoApiError.General_Model_Error, Is.EqualTo(voidReceiptResult.Error.Code));
 
             var fieldErrors = voidReceiptResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count >= 1, Is.True);
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         internal class VoidsTestSource

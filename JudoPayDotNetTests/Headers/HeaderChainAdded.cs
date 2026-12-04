@@ -44,9 +44,9 @@ namespace JudoPayDotNetTests.Headers
                                           var requestVersionHeader = request.Headers.FirstOrDefault(h => h.Key == VersioningHandler.API_VERSION_HEADER);
 
                                           // Ensure API version header is sent
-                                          Assert.IsNotNull(requestVersionHeader);
+                                          Assert.That(requestVersionHeader, Is.Not.Null);
                                           Assert.That(requestVersionHeader.Value.FirstOrDefault(), Is.Not.Null.Or.Empty);
-                                          Assert.AreEqual(API_VERSION, requestVersionHeader.Value.FirstOrDefault());
+                                          Assert.That(requestVersionHeader.Value.FirstOrDefault(), Is.EqualTo(API_VERSION));
 
                                           return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
                                       });
@@ -58,7 +58,7 @@ namespace JudoPayDotNetTests.Headers
             // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
 
         [Test]
@@ -68,8 +68,8 @@ namespace JudoPayDotNetTests.Headers
                                   (request, cancelation) =>
                                   {
                                       // Ensure that authentication header is sent
-                                      Assert.AreEqual("Bearer", request.Headers.Authorization.Scheme);
-                                      Assert.AreEqual("ABC", request.Headers.Authorization.Parameter);
+                                      Assert.That(request.Headers.Authorization.Scheme, Is.EqualTo("Bearer"));
+                                      Assert.That(request.Headers.Authorization.Parameter, Is.EqualTo("ABC"));
 
                                       return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
                                   });
@@ -81,7 +81,7 @@ namespace JudoPayDotNetTests.Headers
             // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
 
         [Test]
@@ -105,7 +105,7 @@ namespace JudoPayDotNetTests.Headers
             // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
 
         [Test]
@@ -132,7 +132,7 @@ namespace JudoPayDotNetTests.Headers
             // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
 
         [Test]

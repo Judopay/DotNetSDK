@@ -55,11 +55,11 @@ namespace JudoPayDotNetTests.Clients.WebPayments
 
             var paymentReceiptResult = judo.WebPayments.CheckCards.Create(request).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
-            Assert.AreEqual("1342423", paymentReceiptResult.Response.Reference);
-            Assert.NotNull(paymentReceiptResult.Response.PostUrl);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
+            Assert.That(paymentReceiptResult.Response.Reference, Is.EqualTo("1342423"));
+            Assert.That(paymentReceiptResult.Response.PostUrl, Is.Not.Null);
         }
     }
 }

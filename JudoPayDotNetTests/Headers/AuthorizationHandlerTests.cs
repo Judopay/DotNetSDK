@@ -20,9 +20,8 @@ namespace JudoPayDotNetTests.Headers
             var logger = Substitute.For<ILog>();
             var testHandler = new TestHandler((request, cancelation) =>
             {
-                Assert.AreEqual("Bearer",
-                    request.Headers.Authorization.Scheme);
-                Assert.AreEqual("ABC", request.Headers.Authorization.Parameter);
+                Assert.That(request.Headers.Authorization.Scheme, Is.EqualTo("Bearer"));
+                Assert.That(request.Headers.Authorization.Parameter, Is.EqualTo("ABC"));
 
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
             });
@@ -35,7 +34,7 @@ namespace JudoPayDotNetTests.Headers
 // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
 
         [Test]
@@ -44,15 +43,14 @@ namespace JudoPayDotNetTests.Headers
             var logger = Substitute.For<ILog>();
             var testHandler = new TestHandler((request, cancelation) =>
             {
-                Assert.AreEqual("Basic",
-                    request.Headers.Authorization.Scheme);
+                Assert.That(request.Headers.Authorization.Scheme, Is.EqualTo("Basic"));
                 var authDetailsBytes = Convert.FromBase64String(request.Headers.Authorization.Parameter);
                 var authDetails = Encoding.GetEncoding("iso-8859-1").GetString(authDetailsBytes);
 
                 var authArray = authDetails.Split(':');
 
-                Assert.AreEqual("testToken", authArray[0]);
-                Assert.AreEqual("testSecret", authArray[1]);
+                Assert.That(authArray[0], Is.EqualTo("testToken"));
+                Assert.That(authArray[1], Is.EqualTo("testSecret"));
 
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
             });
@@ -65,7 +63,7 @@ namespace JudoPayDotNetTests.Headers
 // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
     }
 }

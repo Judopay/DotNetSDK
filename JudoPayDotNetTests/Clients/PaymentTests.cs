@@ -381,9 +381,9 @@ namespace JudoPayDotNetTests.Clients
             }
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -427,9 +427,9 @@ namespace JudoPayDotNetTests.Clients
             }
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -469,11 +469,11 @@ namespace JudoPayDotNetTests.Clients
             }
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsTrue(paymentReceiptResult.HasError);
-            Assert.IsNull(paymentReceiptResult.Response);
-            Assert.IsNotNull(paymentReceiptResult.Error);
-            Assert.AreEqual((int)errorType, paymentReceiptResult.Error.Code);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.True);
+            Assert.That(paymentReceiptResult.Response, Is.Null);
+            Assert.That(paymentReceiptResult.Error, Is.Not.Null);
+            Assert.That((int)errorType, Is.EqualTo(paymentReceiptResult.Error.Code));
         }
 
         [Test, TestCaseSource(typeof(PaymentsTestSource), "ValidateFailureTestCases")]
@@ -512,11 +512,11 @@ namespace JudoPayDotNetTests.Clients
             }
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsTrue(paymentReceiptResult.HasError);
-            Assert.IsNull(paymentReceiptResult.Response);
-            Assert.IsNotNull(paymentReceiptResult.Error);
-            Assert.AreEqual((int)errorType, paymentReceiptResult.Error.Code);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.True);
+            Assert.That(paymentReceiptResult.Response, Is.Null);
+            Assert.That(paymentReceiptResult.Error, Is.Not.Null);
+            Assert.That((int)errorType, Is.EqualTo(paymentReceiptResult.Error.Code));
         }
 
         [Test]
@@ -537,7 +537,7 @@ namespace JudoPayDotNetTests.Clients
                 YourConsumerReference = "User10",
                 WebPaymentReference = webPaymentReference
             };
-            Assert.AreEqual(paymentModel.WebPaymentReference, webPaymentReference);
+            Assert.That(paymentModel.WebPaymentReference, Is.EqualTo(webPaymentReference));
         }
 
         [Test]
@@ -586,18 +586,18 @@ namespace JudoPayDotNetTests.Clients
             var paymentReceiptResult = judo.Payments.Create(new CardPaymentModel()).Result;
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             // These are mapped to the expected response properties on the PaymentReceiptModel
             var receipt = paymentReceiptResult.Response as PaymentReceiptModel;
-            Assert.NotNull(receipt);
-            Assert.NotNull(receipt.ThreeDSecure);
-            Assert.IsTrue(receipt.ThreeDSecure.Attempted);
-            Assert.NotNull(receipt.ThreeDSecure.ChallengeCompleted);
-            Assert.IsTrue(receipt.ThreeDSecure.ChallengeCompleted);
-            Assert.AreEqual("PASSED", receipt.ThreeDSecure.Result);
-            Assert.AreEqual("05", receipt.ThreeDSecure.Eci);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.ThreeDSecure, Is.Not.Null);
+            Assert.That(receipt.ThreeDSecure.Attempted, Is.True);
+            Assert.That(receipt.ThreeDSecure.ChallengeCompleted, Is.Not.Null);
+            Assert.That(receipt.ThreeDSecure.ChallengeCompleted, Is.True);
+            Assert.That(receipt.ThreeDSecure.Result, Is.EqualTo("PASSED"));
+            Assert.That(receipt.ThreeDSecure.Eci, Is.EqualTo("05"));
         }
 
         [Test]
@@ -650,20 +650,20 @@ namespace JudoPayDotNetTests.Clients
             var paymentReceiptResult = judo.Payments.Create(new CardPaymentModel()).Result;
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             // These are mapped to the expected response properties on the PaymentReceiptModel
             var receipt = paymentReceiptResult.Response as PaymentReceiptModel;
-            Assert.NotNull(receipt);
-            Assert.NotNull(receipt.NetworkTokenisationDetails);
-            Assert.IsTrue(receipt.NetworkTokenisationDetails.NetworkTokenProvisioned);
-            Assert.IsTrue(receipt.NetworkTokenisationDetails.NetworkTokenUsed);
-            Assert.NotNull(receipt.NetworkTokenisationDetails.AccountDetailsUpdated);
-            Assert.IsTrue(receipt.NetworkTokenisationDetails.AccountDetailsUpdated);
-            Assert.NotNull(receipt.NetworkTokenisationDetails.VirtualPan);
-            Assert.AreEqual("1234", receipt.NetworkTokenisationDetails.VirtualPan.LastFour);
-            Assert.AreEqual("1235", receipt.NetworkTokenisationDetails.VirtualPan.ExpiryDate);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.NetworkTokenisationDetails, Is.Not.Null);
+            Assert.That(receipt.NetworkTokenisationDetails.NetworkTokenProvisioned, Is.True);
+            Assert.That(receipt.NetworkTokenisationDetails.NetworkTokenUsed, Is.True);
+            Assert.That(receipt.NetworkTokenisationDetails.AccountDetailsUpdated, Is.Not.Null);
+            Assert.That(receipt.NetworkTokenisationDetails.AccountDetailsUpdated, Is.True);
+            Assert.That(receipt.NetworkTokenisationDetails.VirtualPan, Is.Not.Null);
+            Assert.That(receipt.NetworkTokenisationDetails.VirtualPan.LastFour, Is.EqualTo("1234"));
+            Assert.That(receipt.NetworkTokenisationDetails.VirtualPan.ExpiryDate, Is.EqualTo("1235"));
         }
 
         [Test]
@@ -708,13 +708,13 @@ namespace JudoPayDotNetTests.Clients
             var paymentReceiptResult = judo.Payments.Create(new CardPaymentModel()).Result;
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             // These are mapped to the expected response properties on the PaymentReceiptModel
             var receipt = paymentReceiptResult.Response as PaymentReceiptModel;
-            Assert.NotNull(receipt);
-            Assert.AreEqual("TX123456", receipt.TransactionLinkId);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.TransactionLinkId, Is.EqualTo("TX123456"));
         }
     }
 }

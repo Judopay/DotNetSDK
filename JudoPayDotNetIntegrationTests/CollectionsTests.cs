@@ -1,8 +1,8 @@
-﻿using System.Collections;
-using System.Linq;
-using JudoPayDotNet.Models;
+﻿using JudoPayDotNet.Models;
 using JudoPayDotNet.Models.Validations;
 using NUnit.Framework;
+using System.Collections;
+using System.Linq;
 
 namespace JudoPayDotNetIntegrationTests
 {
@@ -14,16 +14,16 @@ namespace JudoPayDotNetIntegrationTests
         {
             var collectionReceiptResult = JudoPayApiBase.Collections.Create(collectionModel).Result;
 
-            Assert.NotNull(collectionReceiptResult);
-            Assert.IsTrue(collectionReceiptResult.HasError);
-            Assert.IsNull(collectionReceiptResult.Response);
-            Assert.IsNotNull(collectionReceiptResult.Error);
-            Assert.AreEqual((int)JudoApiError.General_Model_Error, collectionReceiptResult.Error.Code);
+            Assert.That(collectionReceiptResult, Is.Not.Null);
+            Assert.That(collectionReceiptResult.HasError, Is.True);
+            Assert.That(collectionReceiptResult.Response, Is.Null);
+            Assert.That(collectionReceiptResult.Error, Is.Not.Null);
+            Assert.That(collectionReceiptResult.Error.Code, Is.EqualTo((int)JudoApiError.General_Model_Error));
 
             var fieldErrors = collectionReceiptResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count, Is.GreaterThanOrEqualTo(1));
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         internal class CollectionsTestSource

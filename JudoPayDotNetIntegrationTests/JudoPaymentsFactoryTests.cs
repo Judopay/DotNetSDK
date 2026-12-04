@@ -19,8 +19,8 @@ namespace JudoPayDotNetIntegrationTests
             var response = judo.Payments.Create(paymentWithCard).Result;
 
             // Then I end up getting a response back
-            Assert.IsNotNull(response);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
         }
     }
 }

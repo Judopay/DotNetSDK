@@ -14,7 +14,7 @@ namespace JudoPayDotNetTests.Enums
 
             var description = EnumUtils.GetEnumDescription(type);
 
-            Assert.AreEqual("MCI DEBIT", description);
+            Assert.That(description, Is.EqualTo("MCI DEBIT"));
         }
 
         [Test]
@@ -24,7 +24,7 @@ namespace JudoPayDotNetTests.Enums
 
             var type = EnumUtils.GetValueFromDescription<CardType>(description);
 
-            Assert.AreEqual(CardType.MASTERCARD_DEBIT, type);
+            Assert.That(type, Is.EqualTo(CardType.MASTERCARD_DEBIT));
         }
     }
 }

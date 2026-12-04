@@ -165,26 +165,26 @@ namespace JudoPayDotNetTests.Clients
 
             var paymentReceiptResult = judo.Transactions.Get(receiptId).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo(receiptId));
 
             var receipt = (PaymentReceiptModel)paymentReceiptResult.Response;
             //New attributes added for JR-3931
             Assert.That(receipt.AcquirerTransactionId, Is.EqualTo(acquirerTransactionId));
             Assert.That(receipt.ExternalBankResponseCode, Is.EqualTo(externalBankResponseCode));
-            Assert.AreEqual(postCodeCheckResult, receipt.Risks.PostcodeCheck);
-            Assert.AreEqual(cv2CheckResult, receipt.Risks.Cv2Check);
+            Assert.That(receipt.Risks.PostcodeCheck, Is.EqualTo(postCodeCheckResult));
+            Assert.That(receipt.Risks.Cv2Check, Is.EqualTo(cv2CheckResult));
             Assert.That(receipt.BillingAddress.Address1, Is.EqualTo(addressAddress1));
             Assert.That(receipt.BillingAddress.Address2, Is.EqualTo(addressLine2));
             Assert.That(receipt.BillingAddress.Town, Is.EqualTo(town));
             Assert.That(receipt.BillingAddress.PostCode, Is.EqualTo(postcode));
-            Assert.AreEqual(threeDSAttempted, receipt.ThreeDSecure.Attempted);
-            Assert.AreEqual(threeDSResult, receipt.ThreeDSecure.Result);
-            Assert.AreEqual(threeDScri, receipt.ThreeDSecure.ChallengeRequestIndicator);
-            Assert.AreEqual(threeDSeci, receipt.ThreeDSecure.Eci);
-            Assert.AreEqual(numAuthAttempts, receipt.NoOfAuthAttempts);
+            Assert.That(receipt.ThreeDSecure.Attempted, Is.EqualTo(threeDSAttempted));
+            Assert.That(receipt.ThreeDSecure.Result, Is.EqualTo(threeDSResult));
+            Assert.That(receipt.ThreeDSecure.ChallengeRequestIndicator, Is.EqualTo(threeDScri));
+            Assert.That(receipt.ThreeDSecure.Eci, Is.EqualTo(threeDSeci));
+            Assert.That(receipt.NoOfAuthAttempts, Is.EqualTo(numAuthAttempts));
         }
 
         [Test, TestCaseSource(typeof(TransactionsTestSource),"TestData")]
@@ -235,7 +235,7 @@ namespace JudoPayDotNetTests.Clients
             var request = calls.FirstOrDefault(call => call.GetMethodInfo().Name == "SendAsync").
                                     GetArguments().FirstOrDefault() as HttpRequestMessage;
 
-            Assert.IsNotNull(request);
+            Assert.That(request, Is.Not.Null);
 
             var numberOfMatchingParameters = request.RequestUri.Query
                                     .Remove(0, 1)

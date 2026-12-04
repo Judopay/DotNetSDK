@@ -21,11 +21,11 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.Payments.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
-            Assert.NotNull(result.Response.Reference);
-            Assert.NotNull(result.Response.PostUrl);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
+            Assert.That(result.Response.Reference, Is.Not.Null);
+            Assert.That(result.Response.PostUrl, Is.Not.Null);
         }
 
         [Test]
@@ -35,11 +35,11 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.Payments.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
-            Assert.NotNull(result.Response.Reference);
-            Assert.NotNull(result.Response.PostUrl);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
+            Assert.That(result.Response.Reference, Is.Not.Null);
+            Assert.That(result.Response.PostUrl, Is.Not.Null);
         }
 
         [Test]
@@ -49,11 +49,11 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.PreAuths.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
-            Assert.NotNull(result.Response.Reference);
-            Assert.NotNull(result.Response.PostUrl);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
+            Assert.That(result.Response.Reference, Is.Not.Null);
+            Assert.That(result.Response.PostUrl, Is.Not.Null);
         }
 
         [Test]
@@ -63,11 +63,11 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.CheckCards.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
-            Assert.NotNull(result.Response.Reference);
-            Assert.NotNull(result.Response.PostUrl);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
+            Assert.That(result.Response.Reference, Is.Not.Null);
+            Assert.That(result.Response.PostUrl, Is.Not.Null);
         }
 
         [Test]
@@ -92,57 +92,57 @@ namespace JudoPayDotNetIntegrationTests
 
             var createResult = JudoPayApiElevated.WebPayments.Payments.Create(request).Result;
 
-            Assert.NotNull(createResult);
-            Assert.IsFalse(createResult.HasError);
+            Assert.That(createResult, Is.Not.Null);
+            Assert.That(createResult.HasError, Is.False);
 
             var createResponse = createResult.Response;
-            Assert.NotNull(createResponse);
-            Assert.NotNull(createResponse.Reference);
-            Assert.NotNull(createResponse.PostUrl);
+            Assert.That(createResponse, Is.Not.Null);
+            Assert.That(createResponse.Reference, Is.Not.Null);
+            Assert.That(createResponse.PostUrl, Is.Not.Null);
 
             var getResult = JudoPayApiElevated.WebPayments.Transactions.Get(createResponse.Reference).Result;
 
-            Assert.NotNull(getResult);
-            Assert.IsFalse(getResult.HasError);
-            Assert.NotNull(getResult.Response);
+            Assert.That(getResult, Is.Not.Null);
+            Assert.That(getResult.HasError, Is.False);
+            Assert.That(getResult.Response, Is.Not.Null);
 
             var getResponse = getResult.Response;
 
-            Assert.AreEqual(createResponse.Reference, getResponse.Reference);
-            Assert.AreEqual(request.JudoId, getResponse.JudoId);
-            Assert.AreEqual(request.Amount, getResponse.Amount);
-            Assert.AreEqual(request.Currency, getResponse.Currency);
-            Assert.AreEqual(request.CardAddress.CardHolderName, getResponse.CardAddress.CardHolderName);
-            Assert.AreEqual(request.CardAddress.Address1, getResponse.CardAddress.Address1);
-            Assert.AreEqual(request.CardAddress.Address2, getResponse.CardAddress.Address2);
-            Assert.AreEqual(request.CardAddress.Address2, getResponse.CardAddress.Address2);
-            Assert.AreEqual(request.CardAddress.Town, getResponse.CardAddress.Town);
-            Assert.AreEqual(request.CardAddress.PostCode, getResponse.CardAddress.PostCode);
-            Assert.AreEqual(request.CardAddress.CountryCode, getResponse.CardAddress.CountryCode);
-            Assert.AreEqual(request.CardAddress.State, getResponse.CardAddress.State);
-            Assert.NotNull(getResponse.ExpiryDate); // ExpiryDate is rounded to nearest millisecond from request
-            Assert.AreEqual(request.CancelUrl, getResponse.PaymentCancelUrl);
-            Assert.AreEqual(request.SuccessUrl, getResponse.PaymentSuccessUrl);
-            Assert.AreEqual(request.YourConsumerReference, getResponse.YourConsumerReference);
-            Assert.AreEqual(request.YourPaymentReference, getResponse.YourPaymentReference);
-            Assert.AreEqual(request.YourPaymentMetaData, getResponse.YourPaymentMetaData);
-            Assert.AreEqual(WebPaymentOperation.Payment, getResponse.WebPaymentOperation);
-            Assert.AreEqual(request.IsPayByLink, getResponse.IsPayByLink);
-            Assert.AreEqual(request.MobileNumber, getResponse.MobileNumber);
-            Assert.AreEqual(request.PhoneCountryCode, getResponse.PhoneCountryCode);
-            Assert.AreEqual(request.EmailAddress, getResponse.EmailAddress);
-            Assert.IsNull(getResponse.HideBillingInfo); // Not returned in response, but used by WebPayments
-            Assert.IsNull(getResponse.HideReviewInfo); // Not returned in response, but used by WebPayments
-            Assert.IsNull(getResponse.ThreeDSecure); // Not currently returned on response
-            Assert.IsNull(getResponse.PrimaryAccountDetails);
-            Assert.NotNull(getResponse.CompanyName);
-            Assert.NotNull(getResponse.AllowedCardTypes);
-            Assert.NotNull(getResponse.Response);
-            Assert.AreEqual(createResponse.Reference, getResponse.Response.Reference);
-            Assert.AreEqual(WebPaymentStatus.Open, getResponse.Status);
-            Assert.AreEqual(TransactionType.PAYMENT, getResponse.TransactionType);
-            Assert.IsNull(getResponse.Receipt);
-            Assert.AreEqual(0, getResponse.NoOfAuthAttempts);
+            Assert.That(createResponse.Reference, Is.EqualTo(getResponse.Reference));
+            Assert.That(request.JudoId, Is.EqualTo(getResponse.JudoId));
+            Assert.That(request.Amount, Is.EqualTo(getResponse.Amount));
+            Assert.That(request.Currency, Is.EqualTo(getResponse.Currency));
+            Assert.That(request.CardAddress.CardHolderName, Is.EqualTo(getResponse.CardAddress.CardHolderName));
+            Assert.That(request.CardAddress.Address1, Is.EqualTo(getResponse.CardAddress.Address1));
+            Assert.That(request.CardAddress.Address2, Is.EqualTo(getResponse.CardAddress.Address2));
+            Assert.That(request.CardAddress.Address2, Is.EqualTo(getResponse.CardAddress.Address2));
+            Assert.That(request.CardAddress.Town, Is.EqualTo(getResponse.CardAddress.Town));
+            Assert.That(request.CardAddress.PostCode, Is.EqualTo(getResponse.CardAddress.PostCode));
+            Assert.That(request.CardAddress.CountryCode, Is.EqualTo(getResponse.CardAddress.CountryCode));
+            Assert.That(request.CardAddress.State, Is.EqualTo(getResponse.CardAddress.State));
+            Assert.That(getResponse.ExpiryDate, Is.Not.Null); // ExpiryDate is rounded to nearest millisecond from request
+            Assert.That(request.CancelUrl, Is.EqualTo(getResponse.PaymentCancelUrl));
+            Assert.That(request.SuccessUrl, Is.EqualTo(getResponse.PaymentSuccessUrl));
+            Assert.That(request.YourConsumerReference, Is.EqualTo(getResponse.YourConsumerReference));
+            Assert.That(request.YourPaymentReference, Is.EqualTo(getResponse.YourPaymentReference));
+            Assert.That(request.YourPaymentMetaData, Is.EqualTo(getResponse.YourPaymentMetaData));
+            Assert.That(WebPaymentOperation.Payment, Is.EqualTo(getResponse.WebPaymentOperation));
+            Assert.That(request.IsPayByLink, Is.EqualTo(getResponse.IsPayByLink));
+            Assert.That(request.MobileNumber, Is.EqualTo(getResponse.MobileNumber));
+            Assert.That(request.PhoneCountryCode, Is.EqualTo(getResponse.PhoneCountryCode));
+            Assert.That(request.EmailAddress, Is.EqualTo(getResponse.EmailAddress));
+            Assert.That(getResponse.HideBillingInfo, Is.Null); // Not returned in response, but used by WebPayments
+            Assert.That(getResponse.HideReviewInfo, Is.Null); // Not returned in response, but used by WebPayments
+            Assert.That(getResponse.ThreeDSecure, Is.Null); // Not currently returned on response
+            Assert.That(getResponse.PrimaryAccountDetails, Is.Null);
+            Assert.That(getResponse.CompanyName, Is.Not.Null);
+            Assert.That(getResponse.AllowedCardTypes, Is.Not.Null);
+            Assert.That(getResponse.Response, Is.Not.Null);
+            Assert.That(createResponse.Reference, Is.EqualTo(getResponse.Response.Reference));
+            Assert.That(WebPaymentStatus.Open, Is.EqualTo(getResponse.Status));
+            Assert.That(TransactionType.PAYMENT, Is.EqualTo(getResponse.TransactionType));
+            Assert.That(getResponse.Receipt, Is.Null);
+            Assert.That(0, Is.EqualTo(getResponse.NoOfAuthAttempts));
         }
 
         [Test]
@@ -152,11 +152,11 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.Payments.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
-            Assert.NotNull(result.Response.Reference);
-            Assert.NotNull(result.Response.PostUrl);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
+            Assert.That(result.Response.Reference, Is.Not.Null);
+            Assert.That(result.Response.PostUrl, Is.Not.Null);
 
             // Send payment request with WebPaymentReference set
             var paymentWithCard = GetCardPaymentModel();
@@ -169,9 +169,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             // Can't check WebPaymentReference on receipt yet (until JR-4659 implemented)
         }
@@ -181,16 +181,16 @@ namespace JudoPayDotNetIntegrationTests
         {
             var webPaymentResult = JudoPayApiBase.WebPayments.Payments.Create(webPayment).Result;
 
-            Assert.NotNull(webPaymentResult);
-            Assert.IsTrue(webPaymentResult.HasError);
-            Assert.IsNull(webPaymentResult.Response);
-            Assert.IsNotNull(webPaymentResult.Error);
-            Assert.AreEqual((int)JudoApiError.General_Model_Error, webPaymentResult.Error.Code);
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.True);
+            Assert.That(webPaymentResult.Response, Is.Null);
+            Assert.That(webPaymentResult.Error, Is.Not.Null);
+            Assert.That((int)JudoApiError.General_Model_Error, Is.EqualTo(webPaymentResult.Error.Code));
 
             var fieldErrors = webPaymentResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count >= 1, Is.True);
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         [Test]
@@ -230,8 +230,8 @@ namespace JudoPayDotNetIntegrationTests
             {
                 var paymentSessionReference = webPaymentResult.Response.Reference;
                 var yourPaymentReference = paymentSessionRequestModel.YourPaymentReference;
-                Assert.NotNull(paymentSessionReference);
-                Assert.NotNull(yourPaymentReference);
+                Assert.That(paymentSessionReference, Is.Not.Null);
+                Assert.That(yourPaymentReference, Is.Not.Null);
             }
         }
 
@@ -242,17 +242,17 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.Payments.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
             var reference = result.Response.Reference;
 
             var cancelResult = JudoPayApiElevated.WebPayments.Payments.Cancel(reference).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.AreEqual(WebPaymentStatus.Cancelled, cancelResult.Response.Status);
-            Assert.AreEqual(result.Response.Reference, cancelResult.Response.Reference);
+            Assert.That(cancelResult, Is.Not.Null);
+            Assert.That(cancelResult.HasError, Is.False);
+            Assert.That(cancelResult.Response.Status, Is.EqualTo(WebPaymentStatus.Cancelled));
+            Assert.That(cancelResult.Response.Reference, Is.EqualTo(result.Response.Reference));
         }
 
         [Test]
@@ -262,17 +262,17 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.PreAuths.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
             var reference = result.Response.Reference;
 
             var cancelResult = JudoPayApiElevated.WebPayments.PreAuths.Cancel(reference).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.AreEqual(WebPaymentStatus.Cancelled, cancelResult.Response.Status);
-            Assert.AreEqual(result.Response.Reference, cancelResult.Response.Reference);
+            Assert.That(cancelResult, Is.Not.Null);
+            Assert.That(cancelResult.HasError, Is.False);
+            Assert.That(cancelResult.Response.Status, Is.EqualTo(WebPaymentStatus.Cancelled));
+            Assert.That(cancelResult.Response.Reference, Is.EqualTo(result.Response.Reference));
         }
 
         [Test]
@@ -282,17 +282,17 @@ namespace JudoPayDotNetIntegrationTests
 
             var result = JudoPayApiElevated.WebPayments.CheckCards.Create(request).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.NotNull(result.Response);
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.HasError, Is.False);
+            Assert.That(result.Response, Is.Not.Null);
             var reference = result.Response.Reference;
 
             var cancelResult = JudoPayApiElevated.WebPayments.CheckCards.Cancel(reference).Result;
 
-            Assert.NotNull(result);
-            Assert.IsFalse(result.HasError);
-            Assert.AreEqual(WebPaymentStatus.Cancelled, cancelResult.Response.Status);
-            Assert.AreEqual(result.Response.Reference, cancelResult.Response.Reference);
+            Assert.That(cancelResult, Is.Not.Null);
+            Assert.That(cancelResult.HasError, Is.False);
+            Assert.That(cancelResult.Response.Status, Is.EqualTo(WebPaymentStatus.Cancelled));
+            Assert.That(cancelResult.Response.Reference, Is.EqualTo(result.Response.Reference));
         }
 
         [Test]
@@ -308,11 +308,11 @@ namespace JudoPayDotNetIntegrationTests
             };
 
             var webPaymentResult = JudoPayApiBase.WebPayments.Payments.Create(webPaymentRequest).Result;
-            Assert.NotNull(webPaymentResult);
-            Assert.IsFalse(webPaymentResult.HasError);
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.False);
 
             var webPaymentReference = webPaymentResult.Response.Reference;
-            Assert.NotNull(webPaymentReference);
+            Assert.That(webPaymentReference, Is.Not.Null);
 
             var shortUrl = webPaymentResult.Response.ShortUrl;
 
@@ -320,14 +320,13 @@ namespace JudoPayDotNetIntegrationTests
             var paymentSession = JudoPayApiBase.WebPayments.Transactions.Get(
                 webPaymentReference).Result;
 
-            Assert.IsNotNull(paymentSession);
-            Assert.IsFalse(paymentSession.HasError);
+            Assert.That(paymentSession, Is.Not.Null);
+            Assert.That(paymentSession.HasError, Is.False);
 
             // Then shortReference on payment session matches end of shortUrl from response
-            Assert.IsNotNull(paymentSession.Response.ShortReference);
+            Assert.That(paymentSession.Response.ShortReference, Is.Not.Null);
             var shortRef = shortUrl?.Substring(shortUrl.LastIndexOf('/') + 1);
-            Assert.AreEqual(shortRef,
-                paymentSession.Response.ShortReference);
+            Assert.That(shortRef, Is.EqualTo(paymentSession.Response.ShortReference));
         }
 
         [Test]
@@ -343,11 +342,11 @@ namespace JudoPayDotNetIntegrationTests
             };
 
             var webPaymentResult = JudoPayApiBase.WebPayments.Payments.Create(webPaymentRequest).Result;
-            Assert.NotNull(webPaymentResult);
-            Assert.IsFalse(webPaymentResult.HasError);
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.False);
 
             var webPaymentReference = webPaymentResult.Response.Reference;
-            Assert.NotNull(webPaymentReference);
+            Assert.That(webPaymentReference, Is.Not.Null);
 
             // And an associated payment (passing webPaymentReference)
             var paymentWithCard = GetCardPaymentModel();
@@ -360,21 +359,21 @@ namespace JudoPayDotNetIntegrationTests
 
             var paymentResponse = JudoPayApiBase.Payments.Create(paymentWithCard).Result;
 
-            Assert.IsNotNull(paymentResponse);
-            Assert.IsFalse(paymentResponse.HasError);
-            Assert.AreEqual("Success", paymentResponse.Response.Result);
+            Assert.That(paymentResponse, Is.Not.Null);
+            Assert.That(paymentResponse.HasError, Is.False);
+            Assert.That(paymentResponse.Response.Result, Is.EqualTo("Success"));
 
             // When session is retrieved by reference
             var paymentSession = JudoPayApiBase.WebPayments.Transactions.Get(
                 webPaymentReference).Result;
 
-            Assert.IsNotNull(paymentSession);
-            Assert.IsFalse(paymentSession.HasError);
+            Assert.That(paymentSession, Is.Not.Null);
+            Assert.That(paymentSession.HasError, Is.False);
 
             // Then receipt on payment session matches that of transaction
-            Assert.IsNotNull(paymentSession.Response.Receipt);
-            Assert.AreEqual(paymentResponse.Response.ReceiptId,
-                paymentSession.Response.Receipt.ReceiptId);
+            Assert.That(paymentSession.Response.Receipt, Is.Not.Null);
+            Assert.That(paymentResponse.Response.ReceiptId,
+                Is.EqualTo(paymentSession.Response.Receipt.ReceiptId));
         }
 
         [Test]
@@ -395,20 +394,20 @@ namespace JudoPayDotNetIntegrationTests
 
             // For a PreAuth
             var webPaymentResult = JudoPayApiBase.WebPayments.PreAuths.Create(webPaymentRequest).Result;
-            Assert.NotNull(webPaymentResult);
-            Assert.IsFalse(webPaymentResult.HasError);
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.False);
             var webPaymentReference = webPaymentResult.Response.Reference;
-            Assert.NotNull(webPaymentReference);
+            Assert.That(webPaymentReference, Is.Not.Null);
 
             // When session is retrieved by reference
             var paymentSession = JudoPayApiBase.WebPayments.Transactions.Get(
                 webPaymentReference).Result;
 
-            Assert.IsNotNull(paymentSession);
-            Assert.IsFalse(paymentSession.HasError);
+            Assert.That(paymentSession, Is.Not.Null);
+            Assert.That(paymentSession.HasError, Is.False);
 
             // Then allowIncrement on response matches that on session
-            Assert.AreEqual(allowIncrement, paymentSession.Response.AllowIncrement);
+            Assert.That(allowIncrement, Is.EqualTo(paymentSession.Response.AllowIncrement));
         }
 
         [Test, Explicit("Requires API tokens using COS")]
@@ -431,20 +430,20 @@ namespace JudoPayDotNetIntegrationTests
 
             // For a PreAuth
             var webPaymentResult = JudoPayApiBase.WebPayments.PreAuths.Create(webPaymentRequest).Result;
-            Assert.NotNull(webPaymentResult);
-            Assert.IsFalse(webPaymentResult.HasError);
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.False);
             var webPaymentReference = webPaymentResult.Response.Reference;
-            Assert.NotNull(webPaymentReference);
+            Assert.That(webPaymentReference, Is.Not.Null);
 
             // When session is retrieved by reference
             var paymentSession = JudoPayApiBase.WebPayments.Transactions.Get(
                 webPaymentReference).Result;
 
-            Assert.IsNotNull(paymentSession);
-            Assert.IsFalse(paymentSession.HasError);
+            Assert.That(paymentSession, Is.Not.Null);
+            Assert.That(paymentSession.HasError, Is.False);
 
             // Then disableNetworkTokenisation on payment session is always null
-            Assert.IsNull(paymentSession.Response.DisableNetworkTokenisation);
+            Assert.That(paymentSession.Response.DisableNetworkTokenisation, Is.Null);
 
             // If if a preauth is made referencing this session, without specifying the
             // disableNetworkTokenisation attribute
@@ -453,12 +452,12 @@ namespace JudoPayDotNetIntegrationTests
             paymentWithCard.WebPaymentReference = webPaymentReference;
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // Then DisableNetworkTokenisation attribute on the receipt is populated as expected
-            Assert.AreEqual(expectedDisableNetworkTokenisation, receipt.DisableNetworkTokenisation);
+            Assert.That(expectedDisableNetworkTokenisation, Is.EqualTo(receipt.DisableNetworkTokenisation));
         }
 
         internal class WebPaymentsTestSource

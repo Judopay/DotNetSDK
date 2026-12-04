@@ -20,7 +20,7 @@ namespace JudoPayDotNetTests.Headers
                                       {
                                           var requestVersionHeader = request.Headers.FirstOrDefault(h => h.Key == VersioningHandler.API_VERSION_HEADER);
 
-                                          Assert.IsNotNull(requestVersionHeader);
+                                          Assert.That(requestVersionHeader, Is.Not.Null);
                                           Assert.That(requestVersionHeader.Value.FirstOrDefault(), Is.Not.Null.Or.Empty);
                                           Assert.That(requestVersionHeader.Value.FirstOrDefault(), Is.EqualTo(versionHeaderValue));
 
@@ -34,7 +34,7 @@ namespace JudoPayDotNetTests.Headers
             // ReSharper disable once MethodSupportsCancellation
             var response = client.GetAsync("http://lodididki");
 
-            Assert.AreEqual(HttpStatusCode.OK, response.Result.StatusCode);
+            Assert.That(response.Result.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         }
     }
 }

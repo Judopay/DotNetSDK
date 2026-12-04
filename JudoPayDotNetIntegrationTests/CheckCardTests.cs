@@ -18,13 +18,13 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.CheckCards.Create(checkCardModel);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That("Success", Is.EqualTo(response.Response.Result));
 
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.NotNull(receipt);
-            Assert.AreEqual("CheckCard", receipt.Type);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.Type, Is.EqualTo("CheckCard"));
         }
 
         [Test]
@@ -34,13 +34,13 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.CheckCards.Create(checkCardModel);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
-            Assert.AreEqual("Success", receipt.Result);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
 
             // Fetch the card token
             var cardToken = receipt.CardDetails.CardToken;
@@ -49,25 +49,25 @@ namespace JudoPayDotNetIntegrationTests
 
             response = await JudoPayApiBase.Payments.Create(paymentWithToken);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
         }
 
         [Test, TestCaseSource(typeof(RegisterCheckCardTestSource), nameof(RegisterCheckCardTestSource.ValidateFailureTestCases))]
         public void ValidateWithoutSuccess(CheckCardModel checkCardModel, JudoModelErrorCode expectedModelErrorCode)
         {
             var checkCardReceiptResult = JudoPayApiBase.CheckCards.Create(checkCardModel).Result;
-            Assert.NotNull(checkCardReceiptResult);
-            Assert.IsTrue(checkCardReceiptResult.HasError);
-            Assert.IsNull(checkCardReceiptResult.Response);
-            Assert.IsNotNull(checkCardReceiptResult.Error);
-            Assert.AreEqual((int)JudoApiError.General_Model_Error, checkCardReceiptResult.Error.Code);
+            Assert.That(checkCardReceiptResult, Is.Not.Null);
+            Assert.That(checkCardReceiptResult.HasError, Is.True);
+            Assert.That(checkCardReceiptResult.Response, Is.Null);
+            Assert.That(checkCardReceiptResult.Error, Is.Not.Null);
+            Assert.That(checkCardReceiptResult.Error.Code, Is.EqualTo((int)JudoApiError.General_Model_Error));
 
             var fieldErrors = checkCardReceiptResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count >= 1, Is.True);
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         [Test]
@@ -85,9 +85,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.CheckCards.Create(checkCardModel);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
         }
 
         [Test]
@@ -106,12 +106,12 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.CheckCards.Create(checkCardModel);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt?.ThreeDSecure);
-            Assert.AreEqual(threeDSecureMpi.Eci, receipt.ThreeDSecure.Eci);
+            Assert.That(receipt?.ThreeDSecure, Is.Not.Null);
+            Assert.That(receipt.ThreeDSecure.Eci, Is.EqualTo(threeDSecureMpi.Eci));
         }
 
         [Test, Explicit("Requires API tokens using COS")]
@@ -124,23 +124,23 @@ namespace JudoPayDotNetIntegrationTests
             checkCard.DisableNetworkTokenisation = disableNetworkTokenisation;
             var response = await JudoPayApiBase.CheckCards.Create(checkCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // And the DisableNetworkTokenisation attribute is populated as expected
-            Assert.AreEqual(disableNetworkTokenisation, receipt.DisableNetworkTokenisation);
+            Assert.That(receipt.DisableNetworkTokenisation, Is.EqualTo(disableNetworkTokenisation));
 
             // Also check historic receipts
             System.Threading.Thread.Sleep(1000);
             var historicReceiptResponse = JudoPayApiBase.Transactions.Get(response.Response.ReceiptId).Result;
 
-            Assert.IsNotNull(historicReceiptResponse);
-            Assert.IsFalse(historicReceiptResponse.HasError);
+            Assert.That(historicReceiptResponse, Is.Not.Null);
+            Assert.That(historicReceiptResponse.HasError, Is.False);
 
             var historicReceipt = historicReceiptResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(historicReceipt);
-            Assert.AreEqual(disableNetworkTokenisation, historicReceipt.DisableNetworkTokenisation);
+            Assert.That(historicReceipt, Is.Not.Null);
+            Assert.That(historicReceipt.DisableNetworkTokenisation, Is.EqualTo(disableNetworkTokenisation));
         }
 
         [Test]
@@ -157,12 +157,12 @@ namespace JudoPayDotNetIntegrationTests
             checkCardModel.YourPaymentMetaData = yourPaymentMetaData;
 
             var response = await JudoPayApiBase.CheckCards.Create(checkCardModel);
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
-            Assert.AreEqual(yourPaymentMetaData, receipt.YourPaymentMetaData);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.YourPaymentMetaData, Is.EqualTo(yourPaymentMetaData));
         }
 
         internal class RegisterCheckCardTestSource

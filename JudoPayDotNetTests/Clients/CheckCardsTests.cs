@@ -147,9 +147,9 @@ namespace JudoPayDotNetTests.Clients
             paymentReceiptResult = judo.CheckCards.Create(checkCard).Result;
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -179,9 +179,9 @@ namespace JudoPayDotNetTests.Clients
 
             IResult<ITransactionResult> paymentReceiptResult = judo.CheckCards.Create(payment).Result;
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsFalse(paymentReceiptResult.HasError);
-            Assert.NotNull(paymentReceiptResult.Response);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
             Assert.That(paymentReceiptResult.Response.ReceiptId, Is.EqualTo("134567"));
         }
 
@@ -213,11 +213,11 @@ namespace JudoPayDotNetTests.Clients
             paymentReceiptResult = judo.CheckCards.Create(checkCard).Result;
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsTrue(paymentReceiptResult.HasError);
-            Assert.IsNull(paymentReceiptResult.Response);
-            Assert.IsNotNull(paymentReceiptResult.Error);
-            Assert.AreEqual((int)errorType, paymentReceiptResult.Error.Code);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.True);
+            Assert.That(paymentReceiptResult.Response, Is.Null);
+            Assert.That(paymentReceiptResult.Error, Is.Not.Null);
+            Assert.That((int)errorType, Is.EqualTo(paymentReceiptResult.Error.Code));
         }
     }
 }

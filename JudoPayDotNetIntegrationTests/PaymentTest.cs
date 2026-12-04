@@ -20,11 +20,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
-
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
         }
 
         [Test]
@@ -34,12 +32,12 @@ namespace JudoPayDotNetIntegrationTests
 
             var initialResponse = await JudoPayApiBase.Payments.Create(initialPaymentWithCard);
 
-            Assert.IsNotNull(initialResponse);
-            Assert.IsFalse(initialResponse.HasError);
-            Assert.AreEqual("Success", initialResponse.Response.Result);
+            Assert.That(initialResponse, Is.Not.Null);
+            Assert.That(initialResponse.HasError, Is.False);
+            Assert.That(initialResponse.Response.Result, Is.EqualTo("Success"));
 
             var initialPaymentReceipt = initialResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(initialPaymentReceipt);
+            Assert.That(initialPaymentReceipt, Is.Not.Null);
 
             var recurringPaymentWithCard = GetCardPaymentModel(
                 initialRecurringPayment: false, 
@@ -49,13 +47,13 @@ namespace JudoPayDotNetIntegrationTests
             );
 
             var recurringResponse = await JudoPayApiBase.Payments.Create(recurringPaymentWithCard);
-            Assert.IsNotNull(recurringResponse);
-            Assert.IsFalse(recurringResponse.HasError);
-            Assert.AreEqual("Success", recurringResponse.Response.Result);
+            Assert.That(recurringResponse, Is.Not.Null);
+            Assert.That(recurringResponse.HasError, Is.False);
+            Assert.That(recurringResponse.Response.Result, Is.EqualTo("Success"));
 
             var recurringPaymentReceipt = recurringResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(recurringPaymentReceipt);
-            Assert.AreEqual("RECURRING", recurringPaymentReceipt.RecurringPaymentType);
+            Assert.That(recurringPaymentReceipt, Is.Not.Null);
+            Assert.That(recurringPaymentReceipt.RecurringPaymentType, Is.EqualTo("RECURRING"));
         }
 
         [Test]
@@ -65,12 +63,12 @@ namespace JudoPayDotNetIntegrationTests
 
             var initialResponse = await JudoPayApiBase.Payments.Create(initialPaymentWithCard);
 
-            Assert.IsNotNull(initialResponse);
-            Assert.IsFalse(initialResponse.HasError);
-            Assert.AreEqual("Success", initialResponse.Response.Result);
+            Assert.That(initialResponse, Is.Not.Null);
+            Assert.That(initialResponse.HasError, Is.False);
+            Assert.That(initialResponse.Response.Result, Is.EqualTo("Success"));
 
             var initialPaymentReceipt = initialResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(initialPaymentReceipt);
+            Assert.That(initialPaymentReceipt, Is.Not.Null);
 
             var mitPaymentWithCard = GetCardPaymentModel(
                 initialRecurringPayment: false, 
@@ -80,13 +78,13 @@ namespace JudoPayDotNetIntegrationTests
             );
 
             var mitResponse = await JudoPayApiBase.Payments.Create(mitPaymentWithCard);
-            Assert.IsNotNull(mitResponse);
-            Assert.IsFalse(mitResponse.HasError);
-            Assert.AreEqual("Success", mitResponse.Response.Result);
+            Assert.That(mitResponse, Is.Not.Null);
+            Assert.That(mitResponse.HasError, Is.False);
+            Assert.That(mitResponse.Response.Result, Is.EqualTo("Success"));
 
             var mitPaymentReceipt = mitResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(mitPaymentReceipt);
-            Assert.AreEqual("MIT", mitPaymentReceipt.RecurringPaymentType);
+            Assert.That(mitPaymentReceipt, Is.Not.Null);
+            Assert.That(mitPaymentReceipt.RecurringPaymentType, Is.EqualTo("MIT"));
         }
 
         [Test]
@@ -97,14 +95,13 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
-
-            Assert.AreEqual("Success", receipt.Result);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
 
             // Fetch the card token
             var cardToken = receipt.CardDetails.CardToken;
@@ -112,9 +109,9 @@ namespace JudoPayDotNetIntegrationTests
             var paymentWithToken = GetTokenPaymentModel(cardToken, consumerReference, 26);
             response = await JudoPayApiBase.Payments.Create(paymentWithToken);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var cardTokenReceipt = response.Response as PaymentReceiptModel;
             Assert.That(cardTokenReceipt, Is.Not.Null);
@@ -151,18 +148,17 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
 
             var receipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsNotNull(receipt);
-
-            Assert.AreEqual("Success", receipt.Result);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.Result, Is.EqualTo("Success"));
             var paymentReceipt = response.Response as PaymentReceiptModel;
 
-            Assert.IsInstanceOf<PaymentReceiptModel>(response.Response);
-            Assert.AreEqual("RECURRING", paymentReceipt?.RecurringPaymentType);
+            Assert.That(paymentReceipt, Is.InstanceOf<PaymentReceiptModel>());
+            Assert.That(paymentReceipt?.RecurringPaymentType, Is.EqualTo("RECURRING"));
         }
 
         [Test]
@@ -172,9 +168,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Declined", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Declined"));
         }
 
         [Test]
@@ -186,7 +182,7 @@ namespace JudoPayDotNetIntegrationTests
 
             var response2 = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.AreEqual(response1.Response.ReceiptId, response2.Response.ReceiptId);
+            Assert.That(response1.Response.ReceiptId, Is.EqualTo(response2.Response.ReceiptId));
         }
         
         [Test]
@@ -196,9 +192,9 @@ namespace JudoPayDotNetIntegrationTests
 
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
         }
 
@@ -226,16 +222,16 @@ namespace JudoPayDotNetIntegrationTests
             }
             // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
 
-            Assert.NotNull(paymentReceiptResult);
-            Assert.IsTrue(paymentReceiptResult.HasError);
-            Assert.IsNull(paymentReceiptResult.Response);
-            Assert.IsNotNull(paymentReceiptResult.Error);
-            Assert.AreEqual((int) JudoApiError.General_Model_Error, paymentReceiptResult.Error.Code);
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.True);
+            Assert.That(paymentReceiptResult.Response, Is.Null);
+            Assert.That(paymentReceiptResult.Error, Is.Not.Null);
+            Assert.That(paymentReceiptResult.Error.Code, Is.EqualTo((int) JudoApiError.General_Model_Error));
 
             var fieldErrors = paymentReceiptResult.Error.ModelErrors;
-            Assert.IsNotNull(fieldErrors);
-            Assert.IsTrue(fieldErrors.Count >= 1);
-            Assert.IsTrue(fieldErrors.Any(x => x.Code == (int) expectedModelErrorCode));
+            Assert.That(fieldErrors, Is.Not.Null);
+            Assert.That(fieldErrors.Count, Is.GreaterThanOrEqualTo(1));
+            Assert.That(fieldErrors.Any(x => x.Code == (int)expectedModelErrorCode), Is.True);
         }
 
         internal class PaymentsTestSource
@@ -314,12 +310,12 @@ namespace JudoPayDotNetIntegrationTests
 
             // Then PartnerApi will return fieldErrors for the invalid fields (proving that
             // the details are being passed on)
-            Assert.NotNull(result.Error?.ModelErrors);
-            Assert.AreEqual(3, result.Error.ModelErrors.Count);
+            Assert.That(result.Error?.ModelErrors, Is.Not.Null);
+            Assert.That(result.Error.ModelErrors.Count, Is.EqualTo(3));
             var firstFieldError = result.Error.ModelErrors.First();
-            Assert.NotNull(firstFieldError);
-            Assert.AreEqual(3250, firstFieldError.Code); // ThreeDSecure_Mpi_MissingFields
-            Assert.AreEqual("ThreeDSecureMpi.DsTransId", firstFieldError.FieldName);
+            Assert.That(firstFieldError, Is.Not.Null);
+            Assert.That(firstFieldError.Code, Is.EqualTo(3250)); // ThreeDSecure_Mpi_MissingFields
+            Assert.That(firstFieldError.FieldName, Is.EqualTo("ThreeDSecureMpi.DsTransId"));
             // Other errors are the same code for the other two invalid fields
         }
 
@@ -331,20 +327,20 @@ namespace JudoPayDotNetIntegrationTests
             var response = await JudoPayApiBase.Payments.Create(paymentWithCardNoAddress);
             
             // Then the payment is successful 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             // When we try to retrieve the receipt 
             var receipt = await JudoPayApiBase.Transactions.Get(response.Response.ReceiptId);
 
             // Then there is no error 
-            Assert.IsNotNull(receipt);
-            Assert.IsFalse(receipt.HasError);
-            Assert.AreEqual("Success", receipt.Response.Result);
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.HasError, Is.False);
+            Assert.That(receipt.Response.Result, Is.EqualTo("Success"));
 
             // And this is the same payment receipt 
-            Assert.AreEqual(response.Response.ReceiptId, receipt.Response.ReceiptId);
+            Assert.That(response.Response.ReceiptId, Is.EqualTo(receipt.Response.ReceiptId));
         }
 
         [Test]
@@ -356,13 +352,13 @@ namespace JudoPayDotNetIntegrationTests
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
             // Then the payment is successful 
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var receipt = response.Response as PaymentReceiptModel;
             // And the receipt contains a value for PaymentNetworkTransactionId
-            Assert.IsTrue(!string.IsNullOrEmpty(receipt?.PaymentNetworkTransactionId));
+            Assert.That(!string.IsNullOrEmpty(receipt?.PaymentNetworkTransactionId), Is.True);
         }
 
         [Test]
@@ -378,16 +374,16 @@ namespace JudoPayDotNetIntegrationTests
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
             // Then the payment is successful
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // It is expected that these dummy values can't be decrypted so the returned device identifier
             // should be null
-            Assert.IsNull(receipt.Device?.Identifier);
+            Assert.That(receipt.Device?.Identifier, Is.Null);
         }
 
         [Test]
@@ -405,15 +401,15 @@ namespace JudoPayDotNetIntegrationTests
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
             // Then the payment is successful
-            Assert.IsNotNull(response);
-            Assert.IsFalse(response.HasError);
-            Assert.AreEqual("Success", response.Response.Result);
+            Assert.That(response, Is.Not.Null);
+            Assert.That(response.HasError, Is.False);
+            Assert.That(response.Response.Result, Is.EqualTo("Success"));
 
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // And the supplied metadata is returned on the receipt
-            Assert.AreEqual(merchantPaymentMetaData, receipt.YourPaymentMetaData);
+            Assert.That(receipt.YourPaymentMetaData, Is.EqualTo(merchantPaymentMetaData));
         }
 
         [Test]
@@ -423,12 +419,12 @@ namespace JudoPayDotNetIntegrationTests
             // Given a payment with the latest Api-Version (6.22+)
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // And the cardDetails.ownerType attribute is populated
-            Assert.AreEqual("Personal", receipt.CardDetails.OwnerType);
+            Assert.That(receipt.CardDetails.OwnerType, Is.EqualTo("Personal"));
         }
 
         [Test]
@@ -440,12 +436,12 @@ namespace JudoPayDotNetIntegrationTests
             paymentWithCard.EmailAddress = testEmail;
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // And the emailAddress attribute is populated
-            Assert.AreEqual(testEmail, receipt.EmailAddress);
+            Assert.That(receipt.EmailAddress, Is.EqualTo(testEmail));
         }
 
         [Test, Explicit("Requires API tokens using COS")]
@@ -458,23 +454,23 @@ namespace JudoPayDotNetIntegrationTests
             paymentWithCard.DisableNetworkTokenisation = disableNetworkTokenisation;
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // And the DisableNetworkTokenisation attribute is populated as expected
-            Assert.AreEqual(disableNetworkTokenisation, receipt.DisableNetworkTokenisation);
+            Assert.That(receipt.DisableNetworkTokenisation, Is.EqualTo(disableNetworkTokenisation));
 
             // Also check historic receipts
             System.Threading.Thread.Sleep(1000);
             var historicReceiptResponse = JudoPayApiBase.Transactions.Get(response.Response.ReceiptId).Result;
 
-            Assert.IsNotNull(historicReceiptResponse);
-            Assert.IsFalse(historicReceiptResponse.HasError);
+            Assert.That(historicReceiptResponse, Is.Not.Null);
+            Assert.That(historicReceiptResponse.HasError, Is.False);
 
             var historicReceipt = historicReceiptResponse.Response as PaymentReceiptModel;
-            Assert.IsNotNull(historicReceipt);
-            Assert.AreEqual(disableNetworkTokenisation, historicReceipt.DisableNetworkTokenisation);
+            Assert.That(historicReceipt, Is.Not.Null);
+            Assert.That(historicReceipt.DisableNetworkTokenisation, Is.EqualTo(disableNetworkTokenisation));
         }
 
         [Test]
@@ -494,9 +490,9 @@ namespace JudoPayDotNetIntegrationTests
             };
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // No AFT recipient information is returned on the receipt
         }
@@ -517,9 +513,9 @@ namespace JudoPayDotNetIntegrationTests
             };
             var response = await JudoPayApiBase.Payments.Create(paymentWithCard);
 
-            Assert.IsNotNull(response);
+            Assert.That(response, Is.Not.Null);
             var receipt = response.Response as PaymentReceiptModel;
-            Assert.IsNotNull(receipt);
+            Assert.That(receipt, Is.Not.Null);
 
             // No AFT recipient information is returned on the receipt
         }
