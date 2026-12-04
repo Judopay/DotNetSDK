@@ -67,11 +67,6 @@ namespace JudoPayDotNet.Http
 
             // This is the default delegating handler that actually does the http request
             var delegatingHttpHandler = new HttpClientHandler();
-#if !NETFRAMEWORK
-            // If we are not running a .NET framework app then ServicePointManager.ServerCertificateValidationCallback
-            // won't be picked up, so we need to set the server certificate validation callback here
-            delegatingHttpHandler.ServerCertificateCustomValidationCallback = JudoPaymentsFactory.PinPublicKey;
-#endif
             currentHandler.InnerHandler = delegatingHttpHandler;
             return CreateHttpClient(firstHandler, userAgent);
         }
