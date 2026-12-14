@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Net;
-using System.Net.Http;
-using System.Net.Security;
-using System.Security.Cryptography.X509Certificates;
 using JudoPayDotNet.Authentication;
 using JudoPayDotNet.Enums;
 using JudoPayDotNet.Http;
@@ -20,35 +16,8 @@ namespace JudoPayDotNet
     public static class JudoPaymentsFactory
     {
         internal const string DefaultSandboxUrl = "https://api-sandbox.judopay.com/"; // Uses *.judopay.com certificate
-        internal const string LegacySandboxUrl = "https://gw1.judopay-sandbox.com/"; // Uses *.judopay-sandbox.com certificate
 
         internal const string DefaultLiveUrl = "https://api.judopay.com/"; // Uses *.judopay.com certificate
-        internal const string LegacyLiveUrl = "https://gw1.judopay.com/"; // Uses gw1.judopay.com certificate
-
-        // Public key for *.judopay.com (also used for gw1.judopay.com)
-        internal const string PrimaryLivePublicKey =
-            "MIIBCgKCAQEAqyx7Fg8FkI7Q2yaai//AXURuithFkoPfBliXOpGQ8O8vo+foXTLVpWmStnCUfzhm5dIJEgKn/FVK+/M5vGQSJ+aqhAL6A9Eq+UazOY2X65QweOQiQmcC6WELYBO+wx8oXQLp/PVYLlAfaljFRBqo3c4kfeLwd4VISJuFs941B7vTrkgZ0t6TSbnwUZNpSLr53pNyR4QJ/OSPsoxtdec7z+38dPUW0Ah9tscXa4lns5h3FvqEaY6bduYl7xQwO7LGGVaaYFmj4kMLn1Fyd+gw8vdRBd4NC7VCRJ2NxshMHdKwW4sS5YK+MT+s/3yAXlkhj9vXPczJAXBVNjn3jX4CWQIDAQAB";
-        // Public key for *.judopay.com (also used for gw1.judopay.com)
-        internal const string FallbackLivePublicKey =
-            "MIIBCAKCAQEAn5miKk6Db6bAofUTUU4BMfbQ5YL8OqzwVxbTqsbebECh+NdkB1v38+2yLll3brjF1fGPqgHYHmKO90ZLrgOh/CYAnhNH472v4+UAr0xFTQUEcZe0oTjI5wvRBnQeOZk182n5DaZvyOoOdDhZ6l8nfrAX58fO2DmRduQ0+GFBSrnh6dbzc4Z9XmmomLR6YOVF9AFe4ns0lP7uEW0wdh7p5sGRXqwQXhpfXHS+gZkgp4zPgpD7iHtaO+DlzJTMBZKDF8jVaGeFYO2Tj4s244TbeM8dClSr8oosAsu+5t5zXgZYrn0XkcQv2kyjnZ3wfs9j2OKbTzj1xNw8JSf7MOcnIwIBJQ==";
-
-        // Public key for *.judopay-sandbox.com used by gw1.judopay-sandbox.com
-        internal const string PrimaryLegacyPublicKey =
-            "MIIBCgKCAQEAmMrGJkxm/vvfZ/IU0EuhljWlgxzdRnkgWzkzB1NGpOoZw1AJWYq3Lg1uOvphltQ+oq3athGIhoXYuQrOh7BsMpw2vXj1VTwGP9/1AkNOXXCzTVKATw+AwuBwdIYg0yOqTB4wImvLqDVFuuO6f0SnFZ3ntqlNFvOBzxGHKlr6Y20fsiXzv95vRfkwtb5exNUy9bnKn81GyPONWVeLgqFEM7TQO7eUbLEMcnEwgPCvMhYKggSN/i99wqcMomEBlfsfFxcYG7R6P8GmiXBkHKaPO2JXf4OMOMcLOmG7kyRZYBPWNTlQsUsgatTUTO1oFJuMYRIcUE+G51C2FLraCH2YqQIDAQAB";
-        // Fallback public key for *.judopay-sandbox.com used by gw1.judopay-sandbox.com
-        internal const string FallbackLegacyPublicKey =
-            "MIIBCAKCAQEA4J29vB5RqkGKubPT4wjTn8Ww8StXSOAIP36d0YantOb03X1aiC/+WZQo3/z1D3H1anGn7gqJicdMNAJPC+JIpI2ov1cbCjSN+6Gm5j0+igi8Q8MWY/IdCPQjOVxdQb6P8wEaImieQQdJEeHZlSt3hVb+dIi9EhMX182GfSjXVhv1lnCjxvFYcZviMNF3zA6DcjBsLxoKWU0AbHF8VXvemp15WV+jAq0IeTTzr97vE+hGEeGIZfWqamms4nSTYXUlnFD3NgqhBmzBeBorr/MzWhUz5+qdmZYGcbUjNwKovZvR/TXGIwz9mE2IWjrbxhQllH5VDo2iHT5gLMUSCkefjwIBJQ==";
-
-        private static readonly List<string> ApiCertificatePublicKeys = new List<string>
-            { PrimaryLivePublicKey, FallbackLivePublicKey };
-
-        private static readonly List<string> LegacySandboxCertificatePublicKeys = new List<string>
-            { PrimaryLegacyPublicKey, FallbackLegacyPublicKey };
-
-        static JudoPaymentsFactory()
-        {
-            ServicePointManager.ServerCertificateValidationCallback = PinPublicKey;
-        }
 
         /// <summary>
         /// Factory method for the benefit of platform tests that need to have finer grained control of the API version
@@ -115,53 +84,6 @@ namespace JudoPayDotNet
             }
 
             return defaultValue;
-        }
-
-        internal static bool PinPublicKey(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
-        {
-            if (null == certificate)
-                return false;
-
-            var serviceKey = Convert.ToBase64String(certificate.GetPublicKey());
-            switch (sender)
-            {
-                // Called from a .NET Framework app
-                case HttpWebRequest webRequest when !CheckPublicKeys(webRequest.Address.ToString(), serviceKey):
-                // Called from a .NET Core app
-                case HttpRequestMessage requestMessage when !CheckPublicKeys(requestMessage.RequestUri.ToString(), serviceKey):
-                    return false;
-                default:
-                    // Propagate any previous errors
-                    return sslPolicyErrors == SslPolicyErrors.None;
-            }
-        }
-
-        private static bool CheckPublicKeys(string baseUrl, string serviceKey)
-        {
-            var publicKeys = GetPublicKeys(baseUrl);
-            if (publicKeys.Count > 0 && !publicKeys.Contains(serviceKey))
-                return false;
-            return true;
-        }
-
-        private static List<string> GetPublicKeys(string baseUrl)
-        {
-            var publicKeys = new List<string>();
-            if (baseUrl.StartsWith(DefaultLiveUrl, StringComparison.InvariantCultureIgnoreCase) ||
-                baseUrl.StartsWith(DefaultSandboxUrl, StringComparison.InvariantCultureIgnoreCase) ||
-                baseUrl.StartsWith(LegacyLiveUrl, StringComparison.InvariantCultureIgnoreCase))
-            {
-                // Default api.judopay.com and api-sandbox.judopay.com Urls use *.judopay.com certificate
-                // Legacy live gw1.judopay.com certificate uses same public key as *.judopay.com certficate
-                publicKeys = ApiCertificatePublicKeys;
-            }
-            else if (baseUrl.StartsWith(LegacySandboxUrl, StringComparison.InvariantCultureIgnoreCase))
-            {
-                // Legacy sandbox Url uses *.judopay-sandbox.com certificate - keep supporting for now as
-                // merchants may still specify the LegacySandboxUrl using the Create method with baseUrl parameter
-                publicKeys = LegacySandboxCertificatePublicKeys;
-            }
-            return publicKeys;
         }
 
         /// <summary>
