@@ -180,7 +180,7 @@ namespace JudoPayDotNetIntegrationTests
             }
         }
 
-        [Test, Explicit("Requires API tokens using COS")]
+        [Test, Explicit("Requires API tokens using network tokens")]
         [TestCase(true)]
         [TestCase(false)]
         public async Task DisableNetworkTokenisationReturned(bool disableNetworkTokenisation)
