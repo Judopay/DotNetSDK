@@ -1,6 +1,9 @@
 name: .NET Build and Test SDK
 
 on:
+  push:
+    branches:
+    - master
   pull_request:
   workflow_dispatch:
 jobs:
