@@ -716,5 +716,57 @@ namespace JudoPayDotNetTests.Clients
             Assert.That(receipt, Is.Not.Null);
             Assert.That(receipt.TransactionLinkId, Is.EqualTo("TX123456"));
         }
+
+        [Test]
+        public void AcquirerConsumerReferenceResponse()
+        {
+            // Given an API response with the acquirerConsumerReference attributes set on the response
+            var responseData = """
+                                {
+                                    receiptId : '134567',
+                                    judoId : '12456',
+                                    originalAmount : 20,
+                                    amount : 20,
+                                    netAmount : 20,
+                                    cardDetails :
+                                        {
+                                            cardLastfour : '1345',
+                                            endDate : '1214',
+                                            cardToken : 'ASb345AE',
+                                            cardType : 'VISA'
+                                        },
+                                    currency : 'GBP',
+                                    consumer :
+                                        {
+                                            yourConsumerReference : 'Consumer1',
+                                            acquirerConsumerReference : 'AcquirerConsumerRef'
+                                        }
+                                    }
+                                """;
+
+            var httpClient = Substitute.For<IHttpClient>();
+            var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(responseData) };
+            response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+            var responseTask = new TaskCompletionSource<HttpResponseMessage>();
+            responseTask.SetResult(response);
+
+            httpClient.SendAsync(Arg.Any<HttpRequestMessage>()).Returns(responseTask.Task);
+
+            var client = new Client(new Connection(httpClient, DotNetLoggerFactory.Create, "http://something.com"));
+
+            var judo = new JudoPayApi(DotNetLoggerFactory.Create, client);
+
+            var paymentReceiptResult = judo.Payments.Create(new CardPaymentModel()).Result;
+            // ReSharper restore CanBeReplacedWithTryCastAndCheckForNull
+
+            Assert.That(paymentReceiptResult, Is.Not.Null);
+            Assert.That(paymentReceiptResult.HasError, Is.False);
+            Assert.That(paymentReceiptResult.Response, Is.Not.Null);
+            // These are mapped to the expected response properties on the PaymentReceiptModel
+            var receipt = paymentReceiptResult.Response as PaymentReceiptModel;
+            Assert.That(receipt, Is.Not.Null);
+            Assert.That(receipt.Consumer, Is.Not.Null);
+            Assert.That(receipt.Consumer.AcquirerConsumerReference, Is.EqualTo("AcquirerConsumerRef"));
+        }
     }
 }

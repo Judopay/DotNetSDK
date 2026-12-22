@@ -410,7 +410,7 @@ namespace JudoPayDotNetIntegrationTests
             Assert.That(allowIncrement, Is.EqualTo(paymentSession.Response.AllowIncrement));
         }
 
-        [Test, Explicit("Requires API tokens using COS")]
+        [Test, Explicit("Requires API tokens using network tokens")]
         [TestCase(true, true)]
         [TestCase(false, false)]
         [TestCase(null, false)]
@@ -458,6 +458,40 @@ namespace JudoPayDotNetIntegrationTests
 
             // Then DisableNetworkTokenisation attribute on the receipt is populated as expected
             Assert.That(expectedDisableNetworkTokenisation, Is.EqualTo(receipt.DisableNetworkTokenisation));
+        }
+
+        [Test]
+        [TestCase(true, true)]
+        [TestCase(false, false)]
+        [TestCase(null, false)]
+        public void GetMandateBillingAddressFromWebPayment(bool? mandateBillingAddress, bool expectedMandateBillingAddress)
+        {
+            // Given a WebPayment session
+            var yourConsumerReference = "432438862";
+            var webPaymentRequest = new WebPaymentRequestModel
+            {
+                JudoId = Configuration.Judoid,
+                YourConsumerReference = yourConsumerReference,
+                Amount = 25,
+                MandateBillingAddress = mandateBillingAddress
+            };
+
+            // For a PreAuth
+            var webPaymentResult = JudoPayApiBase.WebPayments.PreAuths.Create(webPaymentRequest).Result;
+            Assert.That(webPaymentResult, Is.Not.Null);
+            Assert.That(webPaymentResult.HasError, Is.False);
+            var webPaymentReference = webPaymentResult.Response.Reference;
+            Assert.That(webPaymentReference, Is.Not.Null);
+
+            // When session is retrieved by reference
+            var paymentSession = JudoPayApiBase.WebPayments.Transactions.Get(
+                webPaymentReference).Result;
+
+            Assert.That(paymentSession, Is.Not.Null);
+            Assert.That(paymentSession.HasError, Is.False);
+
+            // Then mandateBillingAddress on response matches that expected
+            Assert.That(expectedMandateBillingAddress, Is.EqualTo(paymentSession.Response.MandateBillingAddress));
         }
 
         internal class WebPaymentsTestSource
