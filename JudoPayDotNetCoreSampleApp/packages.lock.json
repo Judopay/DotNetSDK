@@ -9,8 +9,8 @@
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.6.0",
-        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw==",
+        "resolved": "3.7.0",
+        "contentHash": "jNe1jL+v/UdYP4S4Y+Tvuu/BqRRk/i+5UW/JdHUFBg836sbTIcnl6V2JiJQJszfhzxBeGeRixLfvLrqzQ9zJMA==",
         "dependencies": {
           "System.Configuration.ConfigurationManager": "4.5.0"
         }
@@ -69,7 +69,7 @@
         "dependencies": {
           "FluentValidation": "[11.12.0, )",
           "Newtonsoft.Json": "[13.0.4, )",
-          "log4net": "[3.6.0, )"
+          "log4net": "[3.7.0, )"
         }
       }
     }
