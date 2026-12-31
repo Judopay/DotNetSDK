@@ -55,9 +55,9 @@
       },
       "NUnit.ConsoleRunner": {
         "type": "Direct",
-        "requested": "[3.23.0, )",
-        "resolved": "3.23.0",
-        "contentHash": "xhwNHQ8j9+cyKdvWeHzrYE9ARo1zX6XlHNjVfg2Ck4Obf25C1A6joPolC9RK8bp3OH0CMS2rpo/mTo78tZxkAQ=="
+        "requested": "[3.24.0, )",
+        "resolved": "3.24.0",
+        "contentHash": "N0PaezEZH6BoCR1HXYOiNdcp2l+72gpSBJpFhihuH/Zm/eN8uN4sI1sFqlVVvh4HsJ6sDikjFUk94941sefK4Q=="
       },
       "NUnit.Extension.VSProjectLoader": {
         "type": "Direct",
