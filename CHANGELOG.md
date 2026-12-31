@@ -1,6 +1,11 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 5.5 Changes on 2026-12-07
+- Update Api-Version to 6.27
+- Add conditional AcquirerConsumerReference to receipt responses
+- Add optional MandateBillingAddress boolean to payment session requests
+
 ## 5.4 Changes on 2026-07-24
 - Update Api-Version to 6.26
 - Add TransactionLinkId to PaymentReceiptModel (if returned by the gateway for Mastercard transactions)

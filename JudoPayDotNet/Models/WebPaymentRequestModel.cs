@@ -166,6 +166,13 @@ namespace JudoPayDotNet.Models
         // ReSharper disable once UnusedMember.Global
         public AftRecipientInformationModel AftRecipientInformation { get; set; }
 
+        /// <summary>
+        /// Set to true to require billing address details to be entered in Judopay WebPayments interface
+        /// </summary>
+        [DataMember]
+        // ReSharper disable once UnusedMember.Global
+        public bool? MandateBillingAddress { get; set; }
+
         private Dictionary<string, string> _httpHeaders;
 
         /// <summary>
